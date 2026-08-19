@@ -9,42 +9,51 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root{
-    --curtain: #3D0F1C;
-    --curtain-deep: #29070E;
-    --curtain-light: #6B1F30;
-    --cream: #F6ECD9;
-    --gold: #D4A24E;
-    --gold-bright: #E8C070;
+    /* Girly pink · yellow · brown palette */
+    --curtain: #E88FAF;
+    --curtain-deep: #6B4035;
+    --curtain-light: #FFD9A8;
+    --cream: #FFF7E8;
+    --gold: #F4C95D;
+    --gold-bright: #FFE7A3;
     --flash: #FFFDF7;
-    --ink: #1C0E11;
+    --ink: #3E2723;
+    --pink: #F7B6C8;
+    --pink-deep: #D96F98;
+    --brown: #6B4035;
+    --brown-soft: #9A6A58;
+    --yellow: #FFE7A3;
     --ok: #7FBF8F;
   }
   *{ box-sizing:border-box; }
   body{
     margin:0; min-height:100vh;
-    background: radial-gradient(circle at 50% 0%, var(--curtain-light) 0%, var(--curtain) 45%, var(--curtain-deep) 100%);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,231,163,0.95) 0%, rgba(255,231,163,0) 32%),
+      radial-gradient(circle at 85% 20%, rgba(247,182,200,0.95) 0%, rgba(247,182,200,0) 35%),
+      linear-gradient(145deg, #F7B6C8 0%, #FFD9A8 45%, #E8A0B9 68%, #6B4035 100%);
     font-family:'DM Sans', sans-serif;
     color:var(--cream);
     display:flex; align-items:center; justify-content:center;
     padding:32px 16px;
   }
   .stage{ width:100%; max-width:560px; display:flex; flex-direction:column; align-items:center; }
-  .eyebrow{ font-size:12px; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .eyebrow{ font-size:12px; letter-spacing:0.32em; text-transform:uppercase; color:var(--brown); margin-bottom:6px; }
   h1{
     font-family:'Big Shoulders Display', sans-serif; font-weight:900;
     font-size:clamp(36px, 9vw, 56px); line-height:0.9; margin:0 0 6px; text-align:center;
-    text-shadow: 0 2px 0 rgba(0,0,0,0.25);
+    text-shadow: 0 2px 0 rgba(107,64,53,0.18);
   }
-  .sub{ text-align:center; color:rgba(246,236,217,0.7); font-size:14px; margin-bottom:24px; max-width:380px; }
+  .sub{ text-align:center; color:rgba(62,39,35,0.72); font-size:14px; margin-bottom:24px; max-width:380px; }
 
   /* setup card */
   .card{
-    width:100%; background: linear-gradient(180deg, var(--curtain-light), var(--curtain));
+    width:100%; background: linear-gradient(145deg, rgba(255,247,232,0.96), rgba(247,182,200,0.94));
     border-radius:18px; padding:26px 22px;
-    box-shadow: 0 0 0 1px rgba(212,162,78,0.35), 0 20px 50px rgba(0,0,0,0.45);
+    box-shadow: 0 0 0 2px rgba(244,201,93,0.65), 0 20px 50px rgba(62,39,35,0.25);
     display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;
   }
-  .status-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px; background:var(--gold); }
+  .status-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px; background:var(--pink); }
   .status-dot.live{ background:var(--ok); box-shadow:0 0 8px var(--ok); }
   .status-line{ font-size:13px; color:rgba(246,236,217,0.85); display:flex; align-items:center; }
 
@@ -56,22 +65,22 @@
   button:focus-visible{ outline:3px solid var(--gold-bright); outline-offset:2px; }
   button:active{ transform:scale(0.96); }
   button:disabled{ opacity:0.45; cursor:not-allowed; }
-  .btn-primary{ background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: var(--ink); }
-  .btn-ghost{ background:transparent; color:var(--cream); border:1.5px solid rgba(246,236,217,0.4); }
-  .btn-ghost:not(:disabled):hover{ border-color:var(--gold-bright); color:var(--gold-bright); }
+  .btn-primary{ background: linear-gradient(180deg, var(--yellow), var(--gold)); color: var(--ink); }
+  .btn-ghost{ background:transparent; color:var(--brown); border:1.5px solid rgba(107,64,53,0.38); }
+  .btn-ghost:not(:disabled):hover{ border-color:var(--pink-deep); color:var(--pink-deep); }
 
   .link-row{
     width:100%; display:flex; gap:8px; align-items:center;
-    background:rgba(0,0,0,0.25); border:1px solid rgba(212,162,78,0.4);
+    background:rgba(255,247,232,0.45); border:1px solid rgba(107,64,53,0.28);
     border-radius:10px; padding:8px 10px;
   }
   .link-row input{
-    flex:1; background:transparent; border:none; color:var(--cream); font-size:12px; outline:none;
+    flex:1; background:transparent; border:none; color:var(--brown); font-size:12px; outline:none;
   }
 
   .spinner{
     width:16px; height:16px; border-radius:50%;
-    border:2px solid rgba(246,236,217,0.25); border-top-color:var(--gold-bright);
+    border:2px solid rgba(107,64,53,0.18); border-top-color:var(--pink-deep);
     animation: spin 0.8s linear infinite; display:inline-block;
   }
   @keyframes spin{ to{ transform:rotate(360deg); } }
@@ -83,21 +92,21 @@
   .booth-marquee{
     width:100%; display:flex; justify-content:space-between; align-items:center;
     padding:0 4px 10px; font-family:'Big Shoulders Display', sans-serif; font-weight:700;
-    letter-spacing:0.08em; font-size:13px; color:var(--gold-bright); text-transform:uppercase;
+    letter-spacing:0.08em; font-size:13px; color:var(--pink-deep); text-transform:uppercase;
   }
 
   .duo-screen{
     position:relative; width:100%; aspect-ratio:16/9; background:var(--ink);
-    border-radius:10px; overflow:hidden; border:3px solid rgba(212,162,78,0.55);
+    border-radius:10px; overflow:hidden; border:3px solid rgba(244,201,93,0.8);
     display:flex;
   }
   .pane{ position:relative; width:50%; height:100%; overflow:hidden; background:#000; }
-  .pane + .pane{ border-left:2px solid var(--gold); }
+  .pane + .pane{ border-left:2px solid var(--pink); }
   .pane video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .pane.local video{ transform:scaleX(-1); }
   .pane-label{
     position:absolute; bottom:6px; left:8px; font-size:10px; letter-spacing:0.08em;
-    text-transform:uppercase; color:var(--gold-bright); background:rgba(0,0,0,0.45);
+    text-transform:uppercase; color:var(--yellow); background:rgba(62,39,35,0.62);
     padding:2px 8px; border-radius:999px;
   }
 
@@ -112,8 +121,8 @@
   }
   .duo-screen.shutter{ animation: shutterRing 480ms ease-out; }
   @keyframes shutterRing{
-    0%{ box-shadow: inset 0 0 0 0 var(--gold-bright); }
-    15%{ box-shadow: inset 0 0 0 8px var(--gold-bright); }
+    0%{ box-shadow: inset 0 0 0 0 var(--pink); }
+    15%{ box-shadow: inset 0 0 0 8px var(--pink); }
     100%{ box-shadow: inset 0 0 0 0 rgba(212,162,78,0); }
   }
 
@@ -128,7 +137,7 @@
 
   .shot-counter{
     position:absolute; top:10px; right:10px; z-index:6;
-    background:rgba(28,14,17,0.6); border:1px solid var(--gold); color:var(--gold-bright);
+    background:rgba(28,14,17,0.6); border:1px solid var(--gold); color:var(--yellow);
     font-family:'Big Shoulders Display', sans-serif; font-weight:700; letter-spacing:0.06em;
     font-size:12px; padding:4px 10px; border-radius:999px;
   }
@@ -138,29 +147,29 @@
   .filters{ display:flex; gap:8px; justify-content:center; margin-top:12px; }
   .filter-chip{
     font-family:'DM Sans', sans-serif; font-size:12px; font-weight:500; padding:7px 14px;
-    border-radius:999px; border:1px solid rgba(246,236,217,0.35); background:transparent;
-    color:rgba(246,236,217,0.75); text-transform:none; letter-spacing:0;
+    border-radius:999px; border:1px solid rgba(107,64,53,0.35); background:rgba(255,247,232,0.28);
+    color:rgba(62,39,35,0.75); text-transform:none; letter-spacing:0;
   }
-  .filter-chip.active{ background:var(--gold); color:var(--ink); border-color:var(--gold); }
+  .filter-chip.active{ background:var(--pink); color:var(--ink); border-color:var(--gold); }
 
   .strip-wrap{ display:none; flex-direction:column; align-items:center; margin-top:22px; }
   .strip-wrap.show{ display:flex; }
   .filmstrip{
-    background:var(--ink); padding:14px 10px; border-radius:8px;
+    background:var(--brown); padding:14px 10px; border-radius:8px;
     display:flex; flex-direction:column; gap:8px; position:relative;
     box-shadow:0 16px 40px rgba(0,0,0,0.5);
   }
   .filmstrip::before, .filmstrip::after{
     content:""; position:absolute; left:0; right:0; height:12px;
-    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 16px); opacity:0.55;
+    background: repeating-linear-gradient(90deg, var(--yellow) 0 6px, transparent 6px 16px); opacity:0.55;
   }
   .filmstrip::before{ top:0; } .filmstrip::after{ bottom:0; }
   .filmstrip img{ width:260px; display:block; border-radius:2px; }
   .strip-caption{
     font-family:'Big Shoulders Display', sans-serif; font-weight:700; letter-spacing:0.1em;
-    text-transform:uppercase; font-size:11px; color:var(--gold-bright); text-align:center; margin-top:8px;
+    text-transform:uppercase; font-size:11px; color:var(--yellow); text-align:center; margin-top:8px;
   }
-  .hint{ font-size:12px; color:rgba(246,236,217,0.55); text-align:center; margin-top:18px; max-width:380px; }
+  .hint{ font-size:12px; color:rgba(62,39,35,0.58); text-align:center; margin-top:18px; max-width:380px; }
 
   @media (prefers-reduced-motion: reduce){
     .flash-layer.pop, .duo-screen.shutter, .countdown.show, .spinner{ animation:none !important; }
@@ -178,7 +187,7 @@
     <div class="status-line" id="statusLine"><span class="status-dot" id="statusDot"></span><span id="statusText">Starting your camera…</span></div>
 
     <div id="hostPanel" style="display:none; width:100%; flex-direction:column; gap:12px; align-items:center;">
-      <p style="margin:0; font-size:13px; color:rgba(246,236,217,0.75);">Send this link to your partner:</p>
+      <p style="margin:0; font-size:13px; color:rgba(62,39,35,0.75);">Send this link to your partner:</p>
       <div class="link-row">
         <input type="text" id="linkInput" readonly>
         <button class="btn-ghost" id="copyBtn" style="padding:8px 14px; font-size:11px;">Copy</button>
@@ -192,7 +201,7 @@
 
     <div id="startPanel" style="display:none; flex-direction:column; gap:10px; align-items:center;">
       <button class="btn-primary" id="startSessionBtn">Start a session</button>
-      <p style="margin:0; font-size:12px; color:rgba(246,236,217,0.55);">or open a link your partner sent you</p>
+      <p style="margin:0; font-size:12px; color:rgba(62,39,35,0.58);">or open a link your partner sent you</p>
     </div>
   </div>
 
@@ -499,7 +508,7 @@
     canvas.width = imgW + pad*2;
     canvas.height = pad*2 + shots.length*imgH + (shots.length-1)*gap + captionH;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#1C0E11';
+    ctx.fillStyle = '#6B4035';
     ctx.fillRect(0,0,canvas.width, canvas.height);
 
     let loaded = 0;
@@ -510,7 +519,7 @@
         ctx.drawImage(im, pad, y, imgW, imgH);
         loaded++;
         if(loaded === shots.length){
-          ctx.fillStyle = '#D4A24E';
+          ctx.fillStyle = '#FFE7A3';
           ctx.font = '700 22px Georgia, serif';
           ctx.textAlign = 'center';
           ctx.fillText('TWO UP · LIVE BOOTH', canvas.width/2, canvas.height - 22);
